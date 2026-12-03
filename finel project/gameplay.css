@@ -1,0 +1,137 @@
+/* פריסת המשחק הראשי, הקוף, העמוד, הניקוד והאויבים. */
+.scene {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pillar-wrap {
+  position: relative;
+}
+
+#a {
+  display: block;
+  width: auto;
+  height: min(1000px, 100vh);
+}
+
+#monkey-left,
+#monkey-right {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: clamp(120px, 20vw, 190px);
+  height: auto;
+  transform: translateY(-50%);
+}
+
+#monkey-left {
+  right: calc(100% - 150px);
+}
+
+#monkey-right {
+  left: calc(100% - 150px);
+  display: none;
+}
+
+.scene.is-right #monkey-left {
+  display: none;
+}
+
+.scene.is-right #monkey-right {
+  display: block;
+}
+
+#shield-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: clamp(190px, 27vw, 260px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.falling-items {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.falling-item {
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  display: block;
+  width: 110px;
+  height: auto;
+  visibility: visible;
+  opacity: 1;
+}
+
+.scoreboard {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  padding: 8px 12px;
+  color: white;
+  background: rgb(0 0 0 / 65%);
+  border-radius: 6px;
+  font: bold 20px Arial, sans-serif;
+}
+
+.controls-hint {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  color: white;
+  background: rgb(0 0 0 / 65%);
+  border-radius: 6px;
+  font: bold 18px Arial, sans-serif;
+  white-space: nowrap;
+}
+
+/* רקע המשחק והאנימציות המשותפות לאויבים ולגלילה. */
+@keyframes fall {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-image: url('assets/sky-background.png');
+  background-repeat: repeat;
+  background-size: 1671px 941px;
+  animation: scrollUp 8s linear infinite;
+}
+
+body.game-paused,
+body.title-screen-active {
+  animation-play-state: paused;
+}
+
+body.game-paused .falling-item {
+  animation-play-state: paused;
+}
+
+@keyframes scrollUp {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 941px;
+  }
+}

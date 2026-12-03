@@ -1,0 +1,71 @@
+/* עיצוב פריטי החנות, הקודים ואישור איפוס השמירה. */
+.shop-panel {
+  min-width: min(420px, 85vw);
+}
+
+.shop-upgrade {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 20px 0;
+  padding: 12px;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 8px;
+  text-align: right;
+}
+
+.shop-upgrade img {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.shop-upgrade > div {
+  flex: 1;
+}
+
+.shop-upgrade p {
+  margin: 6px 0;
+}
+
+.shop-upgrade button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.code-entry {
+  margin: 18px 0;
+  text-align: right;
+}
+
+.code-entry label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.code-entry input {
+  width: 100px;
+  padding: 9px;
+  font-size: 18px;
+  letter-spacing: 3px;
+}
+
+#code-message {
+  min-height: 1.4em;
+  margin: 8px 0;
+}
+
+.reset-confirmation {
+  margin: 16px 0;
+  padding: 12px;
+  border: 2px solid #e33;
+  border-radius: 8px;
+  background: #4a1717;
+  text-align: center;
+}
+
+.reset-confirmation[hidden] {
+  display: none;
+}

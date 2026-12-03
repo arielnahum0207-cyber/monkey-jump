@@ -1,0 +1,7 @@
+/* קובץ כניסה: הסגנונות מחולקים לפי חלקי המשחק. */
+@import url("gameplay.css");
+@import url("buttons.css");
+@import url("overlays.css");
+@import url("title.css");
+@import url("duel.css");
+@import url("shop.css");

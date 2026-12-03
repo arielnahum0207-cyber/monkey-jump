@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monkey Jump</title>
+    <link rel="icon" type="image/png" href="assets/monkey-left.png">
+  <link rel="stylesheet" href="ariel.css">
+</head>
+
+<body>
+
+<button id="mute-button" class="mute-button" type="button" aria-pressed="false">
+  <span id="mute-button-label">השתק</span>
+  <kbd>1</kbd>
+</button>
+
+<div class="scoreboard" aria-live="polite">
+  <div>ניקוד: <span id="score">0</span></div>
+  <div>שיא: <span id="high-score">0</span></div>
+  <div>נקודות כוללות: <span id="total-points">0</span></div>
+</div>
+<button id="pause-button" class="pause-button" type="button">השהה</button>
+<button id="shield-button" class="shield-button" type="button" aria-label="הפעל מגן" title="הפעל מגן" disabled>
+  <img src="assets/shield.png" alt="">
+  <span id="shield-count">0</span>
+  <kbd>A</kbd>
+</button>
+<button id="double-points-button" class="power-up-button" type="button" aria-label="הפעל ניקוד כפול" title="הפעל ניקוד כפול" disabled>
+  <img src="assets/x2.png" alt="">
+  <span id="double-points-count">0</span>
+  <kbd>S</kbd>
+</button>
+
+<div class="scene">
+  <div class="pillar-wrap">
+    <img id="a" src="assets/pillar.png" alt="Column">
+    <img id="monkey-left" src="assets/monkey-left.png" alt="Monkey holding the left side">
+    <img id="monkey-right" src="assets/monkey-right.png" alt="Monkey holding the right side">
+    <img id="shield-overlay" src="assets/shield.png" alt="" hidden>
+  </div>
+</div>
+<div class="controls-hint">לחץ רווח כדי להחליף צד</div>
+<div class="falling-items" aria-hidden="true"></div>
+
+<div id="start-screen" class="start-screen">
+  <div class="start-panel" dir="rtl">
+    <img class="game-title-image" src="assets/title-logo.png" alt="Monkey Jump">
+    <h1>Monkey Jump</h1>
+    <p>התחמקו מהרעים, החליפו צד ואספו נקודות!</p>
+    <div class="demo-card" aria-label="הדגמה של המשחק">
+      <div class="demo-score">ניקוד לדוגמה: <span id="demo-score">0</span></div>
+      <div id="demo-stage" class="demo-stage">
+        <img class="demo-pillar" src="assets/pillar.png" alt="">
+        <img id="demo-monkey-left" class="demo-monkey demo-monkey-left" src="assets/monkey-left.png" alt="">
+        <img id="demo-monkey-right" class="demo-monkey demo-monkey-right" src="assets/monkey-right.png" alt="">
+        <img id="demo-enemy" class="demo-enemy" src="assets/basic-bat.png" alt="" hidden>
+        <img id="demo-shield" class="demo-shield" src="assets/shield.png" alt="">
+        <div class="demo-double-points">2× ניקוד כפול</div>
+      </div>
+      <div class="demo-caption">הקוף מחליף צד, מתחמק, והמגן והניקוד הכפול עוזרים בדרך</div>
+    </div>
+    <button id="play-button" class="play-button" type="button">הפעל משחק</button>
+    <button id="duel-button" class="duel-button" type="button">1 על 1</button>
+  </div>
+</div>
+
+<div id="duel-screen" class="duel-screen" hidden>
+  <button id="duel-pause-button" class="duel-pause-button" type="button">השהה (P / קליק ימני)</button>
+  <div class="duel-player duel-player-one">
+    <div class="duel-scoreboard">
+      <div>שחקן 1 — ניקוד: <span id="duel-score-one">0</span></div>
+      <div>שיא: <span id="duel-high-one">0</span></div>
+    </div>
+    <div id="duel-pillar-one" class="duel-pillar">
+      <img src="assets/pillar.png" alt="">
+      <img id="duel-monkey-one-left" class="duel-monkey duel-monkey-left" src="assets/monkey-left.png" alt="">
+      <img id="duel-monkey-one-right" class="duel-monkey duel-monkey-right" src="assets/monkey-right.png" alt="">
+    </div>
+    <div id="duel-falling-one" class="duel-falling-items"></div>
+  </div>
+  <div class="duel-player duel-player-two">
+    <div class="duel-scoreboard">
+      <div>שחקן 2 — ניקוד: <span id="duel-score-two">0</span></div>
+      <div>שיא: <span id="duel-high-two">0</span></div>
+    </div>
+    <div id="duel-pillar-two" class="duel-pillar">
+      <img src="assets/pillar.png" alt="">
+      <img id="duel-monkey-two-left" class="duel-monkey duel-monkey-left" src="assets/monkey-left.png" alt="">
+      <img id="duel-monkey-two-right" class="duel-monkey duel-monkey-right" src="assets/monkey-right.png" alt="">
+    </div>
+    <div id="duel-falling-two" class="duel-falling-items"></div>
+  </div>
+</div>
+
+<div id="duel-game-over" class="game-over" hidden>
+  <div class="game-over-panel" role="dialog" aria-modal="true" aria-labelledby="duel-result-title">
+    <h1 id="duel-result-title">ניצחון!</h1>
+    <p id="duel-result-text"></p>
+    <button id="duel-restart-button" type="button">שחק שוב 1 על 1</button>
+    <button id="duel-return-title-button" type="button">חזרה לכותרת</button>
+  </div>
+</div>
+
+<div id="duel-pause-menu" class="game-over" hidden>
+  <div class="game-over-panel" role="dialog" aria-modal="true" aria-labelledby="duel-pause-title">
+    <h1 id="duel-pause-title">המשחק מושהה</h1>
+    <button id="duel-resume-button" type="button">להמשיך</button>
+    <button id="duel-reset-button" type="button">לאפס משחק</button>
+    <button id="duel-pause-return-title-button" type="button">חזרה לכותרת</button>
+  </div>
+</div>
+
+<div id="game-over" class="game-over" hidden>
+  <div class="game-over-panel" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
+    <h1 id="game-over-title">הפסדת!</h1>
+    <p>התוצאה שלך היתה <span id="final-score">0</span></p>
+    <button id="restart-button" type="button">לחץ כאן כדי לנסות שוב</button>
+    <button id="return-title-button" type="button">חזרה לכותרת</button>
+  </div>
+</div>
+
+<div id="pause-menu" class="game-over" hidden>
+  <div class="game-over-panel" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <h1 id="pause-title">המשחק מושהה</h1>
+    <button id="continue-button" type="button">להמשיך</button>
+    <button id="reset-button" type="button">לאפס</button>
+    <button id="pause-return-title-button" type="button">חזרה לכותרת</button>
+  </div>
+</div>
+
+<div id="shop-menu" class="game-over" hidden>
+  <div class="game-over-panel shop-panel" role="dialog" aria-modal="true" aria-labelledby="shop-title" dir="rtl">
+    <h1 id="shop-title">החנות הסודית</h1>
+    <p>נקודות כוללות: <span id="shop-total-points">0</span></p>
+    <div class="shop-upgrade">
+      <img src="assets/shield.png" alt="בועת מגן">
+      <div>
+        <strong>בועת מגן</strong>
+        <p>מגינה מפגיעה אחת</p>
+        <p>מלאי בחנות: ללא הגבלה</p>
+        <p>מגנים שקנית: <span id="shop-shield-count">0</span></p>
+      </div>
+      <button id="buy-shield-button" type="button">קנייה — <span id="shield-price">35</span> נקודות</button>
+    </div>
+    <div class="shop-upgrade">
+      <img src="assets/x2.png" alt="ניקוד כפול">
+      <div>
+        <strong>ניקוד כפול</strong>
+        <p>כל אויב שמגיע לתחתית יעניק 2 נקודות עד שתיפסל.</p>
+        <p>במלאי: <span id="double-points-shop-count">0</span></p>
+      </div>
+      <button id="buy-double-points-button" type="button">קנייה — <span id="double-points-price">40</span> נקודות</button>
+    </div>
+    <div class="code-entry">
+      <label for="shop-code">קוד סודי (4 ספרות)</label>
+      <div>
+        <input id="shop-code" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off">
+        <button id="redeem-code-button" type="button">הפעל קוד</button>
+      </div>
+      <p id="code-message" role="status" aria-live="polite"></p>
+    </div>
+    <div id="reset-save-confirmation" class="reset-confirmation" role="alert" hidden>
+      <p>אזהרה: האישור יאפס את השיא, הנקודות הכוללות וכל השדרוגים השמורים. אי אפשר לבטל את האיפוס.</p>
+      <button id="cancel-save-reset-button" type="button">חזרה לאחור</button>
+      <button id="confirm-save-reset-button" type="button">כן, לאפס את כל השמירה</button>
+    </div>
+    <button id="close-shop-button" type="button">חזרה למשחק</button>
+  </div>
+</div>
+
+   <script src="audio.js"></script>
+   <script src="shop.js"></script>
+   <script src="game.js"></script>
+
+</body>
+</html>

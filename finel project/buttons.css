@@ -1,0 +1,146 @@
+/* עיצוב הכפתורים והבקרות בכל המצבים. */
+.pause-button {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font: bold 18px Arial, sans-serif;
+}
+
+.pause-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.mute-button {
+  position: fixed;
+  right: 12px;
+  bottom: 14px;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 75%);
+  color: white;
+  cursor: pointer;
+  font: bold 16px Arial, sans-serif;
+}
+
+.mute-button kbd {
+  padding: 2px 6px;
+  border: 1px solid rgb(255 255 255 / 60%);
+  border-radius: 4px;
+  font: bold 14px Arial, sans-serif;
+}
+
+.shield-button,
+.power-up-button {
+  position: fixed;
+  right: 12px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 65%);
+  color: white;
+  cursor: pointer;
+  font: bold 18px Arial, sans-serif;
+}
+
+.shield-button {
+  top: 62px;
+}
+
+.power-up-button {
+  top: 116px;
+}
+
+.shield-button img,
+.power-up-button img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.shield-button kbd,
+.power-up-button kbd {
+  padding: 2px 6px;
+  border: 1px solid rgb(255 255 255 / 60%);
+  border-radius: 4px;
+  font: bold 14px Arial, sans-serif;
+}
+
+.shield-button:disabled,
+.power-up-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.power-up-button.is-active {
+  outline: 2px solid #ffd700;
+}
+
+.game-over-panel button {
+  padding: 10px 16px;
+  margin: 4px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.play-button {
+  margin-top: 16px;
+  padding: 12px 36px;
+  border: 0;
+  border-radius: 8px;
+  background: #ffd45a;
+  color: #182b47;
+  cursor: pointer;
+  font: bold 22px Arial, sans-serif;
+}
+
+.play-button:hover {
+  background: #ffe28c;
+}
+
+.duel-button {
+  display: block;
+  margin: 10px auto 0;
+  padding: 10px 30px;
+  border: 2px solid #ffd45a;
+  border-radius: 8px;
+  background: #273a58;
+  color: #ffd45a;
+  cursor: pointer;
+  font: bold 20px Arial, sans-serif;
+}
+
+.duel-pause-button {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 6;
+  transform: translateX(-50%);
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: #273a58;
+  color: white;
+  cursor: pointer;
+  font: bold 16px Arial, sans-serif;
+}
+
+.duel-pause-button:hover {
+  background: #3b5277;
+}
